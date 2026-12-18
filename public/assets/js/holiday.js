@@ -99,8 +99,9 @@
         node.className = 'holiday-particle holiday-snow';
         node.textContent = ['❅', '❆', '•'][i % 3];
         node.style.left = `${randomBetween(0, 100).toFixed(2)}%`;
-        node.style.fontSize = `${randomBetween(9, 22).toFixed(1)}px`;
-        node.style.opacity = randomBetween(0.45, 0.95).toFixed(2);
+        node.style.fontSize = `${randomBetween(10, 24).toFixed(1)}px`;
+        node.style.setProperty('--s-opacity', randomBetween(0.55, 0.95).toFixed(2));
+        node.style.setProperty('--s-sway', `${randomBetween(-40, 40).toFixed(1)}px`);
         node.style.animationDelay = `-${randomBetween(0, 12).toFixed(2)}s`;
         node.style.animationDuration = `${randomBetween(9, 20).toFixed(2)}s`;
       } else {
@@ -109,7 +110,9 @@
         node.style.width = `${randomBetween(5, 10).toFixed(1)}px`;
         node.style.height = `${randomBetween(9, 18).toFixed(1)}px`;
         node.style.background = ['#00d4ff', '#ff00c8', '#ffd700', '#00ff88', '#ff6b35', '#c0c0c0'][i % 6];
-        node.style.opacity = randomBetween(0.5, 0.95).toFixed(2);
+        node.style.color = node.style.background;
+        node.style.setProperty('--c-opacity', randomBetween(0.6, 0.95).toFixed(2));
+        node.style.setProperty('--c-sway', `${randomBetween(-46, 46).toFixed(1)}px`);
         node.style.animationDelay = `-${randomBetween(0, 10).toFixed(2)}s`;
         node.style.animationDuration = `${randomBetween(6, 13).toFixed(2)}s`;
       }
@@ -214,7 +217,8 @@
     buildParticles(layer, next.type);
     document.body.appendChild(layer);
 
-    if (!isDismissed(next.type, next.year)) {
+    // Preview (QA) always shows the card; automatic mode respects dismissal.
+    if (next.preview || !isDismissed(next.type, next.year)) {
       const card = buildCard(next.type, next.year);
       paintCardText(card, next.type, next.year);
       document.body.appendChild(card);

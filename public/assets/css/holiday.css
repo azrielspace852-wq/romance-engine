@@ -1,55 +1,72 @@
 /*!
- * Romance Engine — Holiday Layer CSS
+ * Romance Engine — Holiday Layer CSS (Christmas 2026 / New Year 2027)
  * Additive: does not touch assets/css/style.css.
  * Activated via [data-holiday] on <html> (set by holiday.js).
+ *
+ * Stacking (contract from style.css is respected):
+ *   0  #scene-container, #css-hearts
+ *   1  .screen, .experience
+ *   20 .holiday-layer   (particles — pointer-events:none)
+ *   30 #btn-sound
+ *   45 .holiday-card
+ *   50 #letter-modal
  */
 :root {
-  --holiday-card-bg: rgba(255, 255, 255, 0.06);
-  --holiday-card-border: rgba(255, 143, 177, 0.35);
+  --holiday-card-bg: rgba(18, 4, 12, 0.72);
+  --holiday-card-border: rgba(255, 94, 148, 0.4);
   --holiday-card-text: #FDF2F6;
   --holiday-card-title: #FFB3C9;
   --holiday-card-close-hover: rgba(255, 94, 148, 0.2);
+  --holiday-red: #E23D46;
+  --holiday-gold: #FFD166;
+  --holiday-ice: #A5F3FC;
+  --holiday-magenta: #EC4899;
 }
 
 /* ================= Layer (particle field) ================= */
 .holiday-layer {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 20;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
 .holiday-particle {
   position: absolute;
+  top: -12vh;
+  display: block;
+  line-height: 1;
   pointer-events: none;
   will-change: transform, opacity;
 }
 
-/* Snow — Christmas */
+/* ---------- Snow — Christmas ---------- */
 @keyframes holiday-fall-snow {
-  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
-  10% { opacity: var(--s-opacity, 0.7); }
-  90% { opacity: var(--s-opacity, 0.7); }
-  100% { transform: translate3d(var(--s-sway, 20px), 108vh, 0) rotate(360deg); opacity: 0; }
+  0%   { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  8%   { opacity: var(--s-opacity, 0.85); }
+  92%  { opacity: var(--s-opacity, 0.85); }
+  100% { transform: translate3d(var(--s-sway, 24px), 112vh, 0) rotate(360deg); opacity: 0; }
 }
 
 .holiday-snow {
-  color: #FFB3C9;
-  text-shadow: 0 0 8px rgba(255, 179, 201, 0.5);
+  color: #FFFFFF;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
   animation: holiday-fall-snow linear infinite;
 }
 
-/* Confetti — New Year */
+/* ---------- Confetti — New Year ---------- */
 @keyframes holiday-fall-confetti {
-  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
-  10% { opacity: var(--c-opacity, 0.8); }
-  90% { opacity: var(--c-opacity, 0.8); }
-  100% { transform: translate3d(var(--c-sway, 25px), 108vh, 0) rotate(720deg); opacity: 0; }
+  0%   { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  8%   { opacity: var(--c-opacity, 0.9); }
+  92%  { opacity: var(--c-opacity, 0.9); }
+  100% { transform: translate3d(var(--c-sway, 28px), 112vh, 0) rotate(720deg); opacity: 0; }
 }
 
 .holiday-confetti {
   border-radius: 2px;
+  box-shadow: 0 0 8px currentColor;
   animation: holiday-fall-confetti linear infinite;
 }
 
@@ -59,7 +76,7 @@
   top: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 60;
+  z-index: 45;
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -128,9 +145,31 @@
   background-color: var(--holiday-card-close-hover);
 }
 
-/* ================= Theme activation via [data-holiday] ================= */
+/* ================= 🎄 Christmas 2026 theme ================= */
+html[data-holiday="christmas"] {
+  --gradient-button: linear-gradient(135deg, #FFE29A 0%, #FFD166 30%, #E23D46 100%);
+  --gradient-accent: linear-gradient(100deg, #FFE29A 0%, #FFD166 35%, #E23D46 100%);
+  --glow-pink: rgba(226, 61, 70, 0.38);
+  --holiday-card-border: rgba(255, 209, 102, 0.55);
+  --holiday-card-title: #FFD166;
+}
+
+html[data-holiday="christmas"] .holiday-card {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 36px rgba(226, 61, 70, 0.3);
+}
+
 html[data-holiday="christmas"] .btn-primary {
-  box-shadow: 0 10px 34px rgba(255, 94, 148, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 34px rgba(226, 61, 70, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+/* ================= 🎉 New Year 2027 theme ================= */
+html[data-holiday="newyear"] {
+  --holiday-card-border: rgba(125, 232, 245, 0.5);
+  --holiday-card-title: #A5F3FC;
+}
+
+html[data-holiday="newyear"] .holiday-card {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 36px rgba(125, 232, 245, 0.28);
 }
 
 html[data-holiday="newyear"] .btn-primary {
@@ -146,13 +185,20 @@ html[data-holiday="newyear"] .btn-primary {
     transform: none;
     padding: 0.8rem 1rem;
     font-size: 0.9rem;
+    animation-name: holiday-card-in-mobile;
   }
   .holiday-card-icon { font-size: 1.35rem; }
   .holiday-card-title { font-size: 1rem; }
 }
 
+@keyframes holiday-card-in-mobile {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 /* ================= Reduced motion ================= */
 @media (prefers-reduced-motion: reduce) {
-  .holiday-particle { animation: none !important; display: none; }
+  .holiday-layer { display: none; }
+  .holiday-particle { animation: none !important; }
   .holiday-card { animation: none !important; }
 }
