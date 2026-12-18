@@ -55,13 +55,14 @@
       override = new URLSearchParams(window.location.search).get('holiday');
     } catch (_) {}
 
-    if (override === 'off') return { type: null, year: null, preview: false };
-    if (override === 'christmas' || override === 'newyear') {
-      return { type: override, year: now.getFullYear(), preview: true };
-    }
-
     const month = now.getMonth() + 1;
     const day = now.getDate();
+
+    if (override === 'off') return { type: null, year: null, preview: false };
+    if (override === 'christmas' || override === 'newyear') {
+      const year = override === 'newyear' && month === 12 ? now.getFullYear() + 1 : now.getFullYear();
+      return { type: override, year, preview: true };
+    }
 
     // 🎄 Christmas window: 25–26 December
     if (month === 12 && (day === 25 || day === 26)) {
